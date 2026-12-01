@@ -16,4 +16,8 @@ loadTheme().then(({ default: App }) => {
       </BrowserRouter>
     </React.StrictMode>
   );
+  // Arriving from the professional theme: open the pixel curtain that index.html put up.
+  if ('arriving' in document.documentElement.dataset) {
+    import('./lib/themeTransition.js').then(({ openCurtain }) => openCurtain());
+  }
 });

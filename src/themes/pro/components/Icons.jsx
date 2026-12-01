@@ -18,3 +18,6 @@ export const PixelIcon = () => (
     <path d="M3 0h6v1H3zM3 11h6v1H3zM0 3h1v6H0zM11 3h1v6h-1zM1 2h1v1H1zM2 1h1v1H2zM9 1h1v1H9zM10 2h1v1h-1zM1 9h1v1H1zM2 10h1v1H2zM9 10h1v1H9zM10 9h1v1h-1zM4 4h1v2H4zM7 4h1v2H7zM3 7h1v1H3zM8 7h1v1H8zM4 8h4v1H4z" />
   </svg>
 );
+export const ArrowIcon = ({ left }) => (
+  <svg {...line}><path d={left ? 'M20 12H4M9 7l-5 5 5 5' : 'M4 12h16M15 7l5 5-5 5'} /></svg>
+);

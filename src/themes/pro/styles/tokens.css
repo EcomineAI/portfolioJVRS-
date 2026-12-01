@@ -1,36 +1,45 @@
 /* Pro theme tokens. Text/background pairs meet WCAG AA in both modes. */
 :root {
   --font: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Saira', 'Instrument Sans', system-ui, sans-serif;
   --max-w: 1120px;
   --gutter: clamp(16px, 5vw, 48px);
   --col-gap: clamp(24px, 4vw, 56px);
   --header-h: 64px;
   --section-gap: clamp(56px, 9vw, 104px);
-  --radius: 6px;
+  --radius: 2px;
 
   color-scheme: light;
-  --bg: #fbfbfa;
+  --bg: #f1f4f9;
   --raised: #ffffff;
-  --ink: #17181b;
-  --muted: #565a62;
-  --line: #e1e1de;
-  --field: #85888f;
+  --ink: #0f1626;
+  --muted: #4d586e;
+  --line: #d5dbe6;
+  --field: #7a859a;
   --accent: #1d4ed8;
   --accent-hover: #173fb0;
-  --on-accent: #ffffff;
+  --button: #0f1626;
+  --on-button: #ffffff;
   --error: #b42318;
+  --wire: #33415f;         /* lines of the 3D scene */
+  --wire-accent: #1d4ed8;
+  --portrait-panel: #8fb0f5;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #111214;
-  --raised: #191b1e;
-  --ink: #ececea;
-  --muted: #a3a7af;
-  --line: #2c2f34;
-  --field: #6f747d;
-  --accent: #8db2ff;
-  --accent-hover: #b3ccff;
-  --on-accent: #10141f;
+  --bg: #060913;
+  --raised: #10162a;
+  --ink: #eef2fb;
+  --muted: #9aa6bf;
+  --line: #1d263c;
+  --field: #5f6c88;
+  --accent: #8fb4ff;
+  --accent-hover: #b8d0ff;
+  --button: #eef2fb;
+  --on-button: #0a1020;
   --error: #ff9b8f;
+  --wire: #a9b8dc;
+  --wire-accent: #4d8dff;
+  --portrait-panel: #3f78e8;
 }

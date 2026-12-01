@@ -15,7 +15,12 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <style>[data-theme='dark'] { color-scheme: dark; }</style>
+  <style>
+    [data-theme='dark'] { color-scheme: dark; }
+    /* Curtain while the pixel theme loads after a switch; src/lib/themeTransition.js closes and opens it. */
+    [data-arriving]::before { content: ''; position: fixed; inset: 0; z-index: 2147483647; background: #f4f1ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23141414' d='M3 0h6v1H3zM3 11h6v1H3zM0 3h1v6H0zM11 3h1v6h-1zM1 2h1v1H1zM2 1h1v1H2zM9 1h1v1H9zM10 2h1v1h-1zM1 9h1v1H1zM2 10h1v1H2zM9 10h1v1H9zM10 9h1v1h-1zM4 4h1v2H4zM7 4h1v2H7zM3 7h1v1H3zM8 7h1v1H8zM4 8h4v1H4z'/%3E%3C/svg%3E") center / 96px no-repeat; }
+    [data-arriving][data-theme='dark']::before { background: #111214 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8e5dd' d='M3 0h6v1H3zM3 11h6v1H3zM0 3h1v6H0zM11 3h1v6h-1zM1 2h1v1H1zM2 1h1v1H2zM9 1h1v1H9zM10 2h1v1h-1zM1 9h1v1H1zM2 10h1v1H2zM9 10h1v1H9zM10 9h1v1h-1zM4 4h1v2H4zM7 4h1v2H7zM3 7h1v1H3zM8 7h1v1H8zM4 8h4v1H4z'/%3E%3C/svg%3E") center / 96px no-repeat; }
+  </style>
   <script>
     // Apply the saved/system theme before first paint to avoid a flash.
     try {
@@ -36,9 +41,20 @@
       } catch (e) {}
       if (skin !== 'pixel') skin = 'pro';
       document.documentElement.dataset.skin = skin;
+      // The professional theme is designed dark first; a choice saved by the visitor still wins.
+      try { var saved = localStorage.getItem('theme'); } catch (e) {}
+      if (skin === 'pro' && saved !== 'light' && saved !== 'dark') document.documentElement.dataset.theme = 'dark';
+      try {
+        if (skin === 'pixel' && sessionStorage.getItem('theme:arriving')) {
+          document.documentElement.dataset.arriving = '';
+          // Never leave the page covered if something fails to load.
+          setTimeout(function () { delete document.documentElement.dataset.arriving; }, 8000);
+        }
+        sessionStorage.removeItem('theme:arriving');
+      } catch (e) {}
       // Load only the fonts this theme uses. document.write keeps the stylesheet render-blocking, like a plain
       // <link>; a script-inserted one is not, and the pixel theme would measure text in the fallback font.
-      var fonts = skin === 'pixel' ? 'Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;700' : 'Instrument+Sans:wght@400..700';
+      var fonts = skin === 'pixel' ? 'Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;700' : 'Instrument+Sans:wght@400..700&family=Saira:wght@300..600';
       document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=' + fonts.replace(/&/g, '&amp;') + '">');
     })();
   </script>

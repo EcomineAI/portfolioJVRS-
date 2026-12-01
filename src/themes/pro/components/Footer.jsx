@@ -2,7 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { profile } from '@data/profile.js';
 import { TextLink } from './ui.jsx';
 
-export default function Footer() {
+export default function Footer({ onPixel }) {
   const { pathname } = useLocation();
   return (
     <footer className="footer">
@@ -12,7 +12,7 @@ export default function Footer() {
           <li><TextLink href={profile.links.github}>GitHub</TextLink></li>
           <li><TextLink href={profile.links.linkedin}>LinkedIn</TextLink></li>
           <li><TextLink href={profile.links.onlinejobs}>OnlineJobs.ph</TextLink></li>
-          <li><a className="link" href={`${pathname}?theme=pixel`}>View the pixel-art version</a></li>
+          <li><a className="link" href={`${pathname}?theme=pixel`} onClick={onPixel}>View the pixel-art version</a></li>
         </ul>
       </div>
     </footer>

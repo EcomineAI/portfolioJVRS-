@@ -10,7 +10,7 @@ const NAV = [
   { to: '/#contact', label: 'Contact' },
 ];
 
-export default function Header({ mode, onToggleMode }) {
+export default function Header({ mode, onToggleMode, onPixel }) {
   const [open, setOpen] = useState(false);
   const menuBtn = useRef(null);
   const { pathname } = useLocation();
@@ -50,7 +50,7 @@ export default function Header({ mode, onToggleMode }) {
             <button type="button" className="icon-btn" onClick={onToggleMode} aria-label={`Switch to ${other} mode`} title={`Switch to ${other} mode`}>
               {mode === 'dark' ? <SunIcon /> : <MoonIcon />}
             </button>
-            <a className="icon-btn" href={`${pathname}?theme=pixel`} aria-label="Switch to the pixel-art version of this site" title="Pixel-art version">
+            <a className="icon-btn" href={`${pathname}?theme=pixel`} onClick={onPixel} aria-label="Switch to the pixel-art version of this site" title="Pixel-art version">
               <PixelIcon />
             </a>
           </div>
