@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>[data-theme='dark'] { color-scheme: dark; }</style>
   <script>
     // Apply the saved/system theme before first paint to avoid a flash.
     try {
@@ -23,6 +23,24 @@
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
     } catch (e) {}
+    // Pick the site theme ("pro" by default, or "pixel"): ?theme= wins, then the saved choice.
+    (function () {
+      var url = new URL(location.href), skin = url.searchParams.get('theme');
+      var asked = skin === 'pro' || skin === 'pixel';
+      try {
+        if (asked) {
+          localStorage.setItem('skin', skin);
+          url.searchParams.delete('theme');
+          history.replaceState(history.state, '', url);
+        } else skin = localStorage.getItem('skin');
+      } catch (e) {}
+      if (skin !== 'pixel') skin = 'pro';
+      document.documentElement.dataset.skin = skin;
+      // Load only the fonts this theme uses. document.write keeps the stylesheet render-blocking, like a plain
+      // <link>; a script-inserted one is not, and the pixel theme would measure text in the fallback font.
+      var fonts = skin === 'pixel' ? 'Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;500;700' : 'Instrument+Sans:wght@400..700';
+      document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=' + fonts.replace(/&/g, '&amp;') + '">');
+    })();
   </script>
 </head>
 <body>

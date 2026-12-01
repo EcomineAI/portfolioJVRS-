@@ -2,6 +2,30 @@
 // and list them here in display order. Only `image` is required; `thumb` is used in the grid for fast loading.
 export const certifications = [
   {
+    image: '/assets/certs/claude-code-in-action.webp',
+    thumb: '/assets/certs/thumbs/claude-code-in-action.webp',
+    title: 'Claude Code in Action',
+    issuer: 'Claude Academy',
+    date: '2026-11',
+    url: 'https://academy.claude.com/verify/dd8bca12d3f9e33e003fb4db6a40f7ba',
+  },
+  {
+    image: '/assets/certs/claude-platform-101.webp',
+    thumb: '/assets/certs/thumbs/claude-platform-101.webp',
+    title: 'Claude Platform 101',
+    issuer: 'Claude Academy',
+    date: '2026-11',
+    url: 'https://academy.claude.com/verify/e9395f04bda413fe4a1c3bb33c3a1e69',
+  },
+  {
+    image: '/assets/certs/claude-tag.webp',
+    thumb: '/assets/certs/thumbs/claude-tag.webp',
+    title: 'Introduction to Claude Tag',
+    issuer: 'Claude Academy',
+    date: '2026-11',
+    url: 'https://academy.claude.com/verify/b9ab763edd85102ad305f601538a3b90',
+  },
+  {
     image: '/assets/certs/claude-101.webp',
     thumb: '/assets/certs/thumbs/claude-101.webp',
     title: 'Claude 101',

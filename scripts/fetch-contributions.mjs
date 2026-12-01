@@ -4,7 +4,7 @@
 import { writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSnapshot } from '../src/activity/stats.js';
+import { buildSnapshot } from '../src/lib/stats.js';
 
 const USER = 'EcomineAI';
 const API = `https://github-contributions-api.jogruber.de/v4/${USER}?y=all`;

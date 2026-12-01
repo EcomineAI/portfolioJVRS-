@@ -143,18 +143,25 @@ flowchart LR
 ├── public/               # Static media, project covers, tech icons & audio
 ├── scripts/              # Build-time GitHub contributions snapshot fetcher
 └── src/
-    ├── pages/            # Route pages (Home, About, Projects, CaseStudy, Contact, 404)
-    ├── components/       # Layout shell, Developer ID card, Email form & UI primitives
-    ├── data/             # Profile, projects, skills, case study & FAQ content
-    ├── styles/           # Design tokens, base styles & responsive layout rules
-    ├── activity/         # 2D GitHub heatmap & 3D skyline views
-    ├── buddies/          # Roaming pixel sprites (June Vic & Claude)
-    ├── bugEvent/         # Konami-unlocked boss fight easter egg
-    ├── dotmatrix/        # Dot-matrix text & portrait canvas effects
-    ├── sound/            # Toggleable retro UI sound effects
-    ├── spray/            # Interactive spray paint canvas
-    └── widgets/          # JV-BOT assistant & Now Playing widget
+    ├── main.jsx          # Loads only the chosen theme
+    ├── data/             # Shared content: profile, projects, skills, journey, case study & FAQ
+    ├── lib/              # Shared helpers: GitHub stats & contact email
+    └── themes/
+        ├── pro/          # Default theme: clean and employer-facing
+        └── pixel/        # Pixel-art theme, self-contained
+            ├── pages/        # Route pages (Home, About, Projects, CaseStudy, Contact, 404)
+            ├── components/   # Layout shell, Developer ID card, Email form & UI primitives
+            ├── styles/       # Design tokens, base styles & responsive layout rules
+            ├── activity/     # 2D GitHub heatmap & 3D skyline views
+            ├── buddies/      # Roaming pixel sprites (June Vic & Claude)
+            ├── bugEvent/     # Konami-unlocked boss fight easter egg
+            ├── dotmatrix/    # Dot-matrix text & portrait canvas effects
+            ├── sound/        # Toggleable retro UI sound effects
+            ├── spray/        # Interactive spray paint canvas
+            └── widgets/      # JV-BOT assistant & Now Playing widget
 ```
+
+A theme imports only from its own folder, `data/` and `lib/`, so changing one theme cannot change the other. Visitors get the professional theme by default and can switch from the header or footer; `?theme=pixel` and `?theme=pro` open a theme directly, and the choice is remembered. The pages, features and colors described above belong to the pixel theme.
 
 ---
 
